@@ -1,6 +1,6 @@
 # v1.0 release readiness checklist
 
-**State: candidate preparation; independent qualification and approval pending.** Complete against the exact candidate revision. Track work in issue #1 and the roadmap. A check is only complete with attributable evidence; public references must be reviewed for disclosure.
+**State: source RC qualified; broader stable scope and final stable sign-off pending.** Complete against the exact candidate revision. Track work in issue #1 and the roadmap. See docs/VALIDATION.md for the qualified source RC and CI links. A check is only complete with attributable evidence; public references must be reviewed for disclosure.
 
 ## Scope and provenance
 
