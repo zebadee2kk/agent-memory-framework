@@ -1,6 +1,6 @@
 # Contributor and agent working agreement
 
-This repository is publicly visible, including all branches, draft PRs, issue comments, workflow logs and artifacts. It is a planned project, not a released implementation.
+This repository is publicly visible, including all branches, draft PRs, issue comments, workflow logs and artifacts. It is a candidate-stage project, not a stable release.
 
 ## Start work
 

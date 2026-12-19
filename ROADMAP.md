@@ -1,6 +1,6 @@
 # Agent Memory Framework — v1.0 delivery roadmap
 
-This repository is in programme planning. **No implementation is released yet.** Version targets below are delivery gates, not a promise of published intermediate releases or a release date.
+A first portable 1.0.0rc1 source candidate is being prepared. **No stable implementation is released yet.** Version targets below are delivery gates, not a promise of published intermediate releases or a release date.
 
 ## Product objective
 
@@ -13,6 +13,10 @@ Standalone library or API, versioned records, persistent local storage and retri
 ### Explicit non-goals
 
 Hosted multi-tenancy, autonomous self-modification, private conversation imports, compulsory cloud embedding or guarantees of factual correctness.
+
+## Release candidate scope and remaining acceptance
+
+SQLite schema v1 creation and exact schema refusal, case-sensitive namespaces, local API and synthetic retrieval evaluation. Migration from older or third-party databases and additional backend connectors are not shipped. Issues #3 and #6 retain broader migration, availability and evaluation criteria. The original work packages remain open where broader acceptance has not been fulfilled. This candidate does not silently replace those requirements.
 
 ## Programme and work packages
 

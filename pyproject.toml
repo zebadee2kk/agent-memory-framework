@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-memory-framework"
+version = "1.0.0rc1"
+description = "Scoped persistent agent memory and retrieval"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = "MIT"
+license-files = ["LICENSE"]
+maintainers = [{name = "Richard Ham"}]
+
+[project.urls]
+Repository = "https://github.com/zebadee2kk/agent-memory-framework"
+Issues = "https://github.com/zebadee2kk/agent-memory-framework/issues"
+
+[project.scripts]
+agent-memory-framework = "agent_memory_framework.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
