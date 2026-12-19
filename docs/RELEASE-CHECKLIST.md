@@ -1,6 +1,6 @@
 # v1.0 release readiness checklist
 
-**State: not started.** Complete against the exact candidate revision. Track work in issue #1 and the roadmap. A check is only complete with attributable evidence; public references must be reviewed for disclosure.
+**State: candidate preparation; independent qualification and approval pending.** Complete against the exact candidate revision. Track work in issue #1 and the roadmap. A check is only complete with attributable evidence; public references must be reviewed for disclosure.
 
 ## Scope and provenance
 
