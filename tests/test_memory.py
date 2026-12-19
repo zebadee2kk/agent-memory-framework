@@ -1,4 +1,5 @@
 import os
+from contextlib import closing
 from datetime import datetime,timezone,timedelta
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -83,14 +84,14 @@ class MemoryTests(unittest.TestCase):
         store.add("beta","independent")
 
     def test_unknown_version(self):
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("PRAGMA user_version=2")
         with self.assertRaises(ValueError):
             SQLiteMemory(self.path)
 
     def test_existing_unversioned_tables_not_destroyed(self):
         other=Path(self.tmp.name)/"other.sqlite3";other.touch(mode=0o600)
-        with sqlite3.connect(other) as db:
+        with closing(sqlite3.connect(other)) as db, db:
             db.execute("CREATE TABLE user_data (v TEXT)")
         with self.assertRaises(ValueError):
             SQLiteMemory(other)
@@ -116,11 +117,11 @@ class MemoryTests(unittest.TestCase):
     def test_reject_nocase_schema_and_trigger(self):
         other=Path(self.tmp.name)/"incompatible.sqlite3"
         other.touch(mode=0o600)
-        with sqlite3.connect(other) as db:
+        with closing(sqlite3.connect(other)) as db, db:
             db.execute("CREATE TABLE memories(id TEXT PRIMARY KEY, namespace TEXT COLLATE NOCASE NOT NULL,text TEXT NOT NULL,source_ref TEXT,created_at TEXT NOT NULL,expires_at TEXT)")
             db.execute("PRAGMA user_version=1")
         with self.assertRaises(ValueError):SQLiteMemory(other)
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("CREATE TRIGGER redirect AFTER INSERT ON memories BEGIN UPDATE memories SET namespace='other'; END")
         with self.assertRaises(ValueError):SQLiteMemory(self.path)
 
@@ -132,7 +133,7 @@ class MemoryTests(unittest.TestCase):
 
     def test_invalid_persisted_text_fails_safely(self):
         r=self.store.add("alpha","sample")
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("UPDATE memories SET text=? WHERE id=?",(b"bad",r.id))
         with self.assertRaises(ValueError):self.store.search("alpha","sample")
 
