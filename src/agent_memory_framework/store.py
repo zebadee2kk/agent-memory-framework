@@ -164,6 +164,68 @@ class SQLiteMemory:
                        (record.id,record.namespace,record.text,record.source_ref,record.created_at,record.expires_at))
         return record
 
+    def restore(self, namespace: str, rows: list[dict]) -> dict[str, int]:
+        """Restore this package's explicit export, atomically, into the same namespace.
+
+        Preserve IDs and original expiry; identical active records are no-ops.
+        Never ingest a wider scope or extend TTL. Callers control the trusted DB.
+        """
+        _scope(namespace)
+        if not isinstance(rows, list) or len(rows) > 1000:
+            raise ValueError("invalid restore batch")
+        now = _stamp(self._clock())
+        records = []
+        seen = set()
+        total_bytes = 0
+        for row in rows:
+            if not isinstance(row, dict) or set(row) != set(MemoryRecord.__dataclass_fields__):
+                raise ValueError("invalid restore fields")
+            rec = MemoryRecord(**row)
+            _id(rec.id)
+            if rec.id in seen or rec.namespace != namespace:
+                raise ValueError("duplicate or wrong namespace")
+            seen.add(rec.id)
+            _bounded(rec.text, 16_384)
+            total_bytes += len(rec.text.encode("utf-8"))
+            if rec.source_ref is not None:
+                _bounded(rec.source_ref, 256)
+                total_bytes += len(rec.source_ref.encode("utf-8"))
+            if total_bytes > 4_000_000:
+                raise ValueError("restore payload too large")
+            try:
+                created = datetime.fromisoformat(rec.created_at)
+                if _stamp(created) != rec.created_at or rec.created_at > now:
+                    raise ValueError("invalid creation timestamp")
+                if rec.expires_at is not None:
+                    expiry = datetime.fromisoformat(rec.expires_at)
+                    if _stamp(expiry) != rec.expires_at or not timedelta(0) < expiry-created <= timedelta(days=365):
+                        raise ValueError("invalid expiry timestamp")
+            except (TypeError, ValueError, OverflowError):
+                raise ValueError("invalid restore timestamp") from None
+            records.append(rec)
+        counts = {"inserted": 0, "unchanged": 0, "expired": 0}
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            active = db.execute("SELECT COUNT(*) FROM memories WHERE namespace COLLATE BINARY=? AND (expires_at IS NULL OR expires_at>?)", (namespace, now)).fetchone()[0]
+            if active > self._max_records:
+                raise ValueError("namespace exceeds configured capacity")
+            for rec in records:
+                if rec.expires_at is not None and rec.expires_at <= now:
+                    counts["expired"] += 1
+                    continue
+                existing = db.execute("SELECT id,namespace,text,source_ref,created_at,expires_at FROM memories WHERE id=?", (rec.id,)).fetchone()
+                if existing is not None:
+                    if MemoryRecord(*existing) != rec:
+                        raise ValueError("restore record conflict")
+                    counts["unchanged"] += 1
+                    continue
+                if active >= self._max_records:
+                    raise ValueError("namespace capacity exceeded")
+                db.execute("INSERT INTO memories VALUES (?, ?, ?, ?, ?, ?)", (rec.id, rec.namespace, rec.text, rec.source_ref, rec.created_at, rec.expires_at))
+                active += 1
+                counts["inserted"] += 1
+        return counts
+
     def _rows(self, namespace: str) -> tuple[MemoryRecord, ...]:
         _scope(namespace)
         with self._connect() as db:
