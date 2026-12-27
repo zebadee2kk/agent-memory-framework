@@ -18,6 +18,10 @@ Hosted multi-tenancy, autonomous self-modification, private conversation imports
 
 SQLite schema v1 creation and exact schema refusal, case-sensitive namespaces, local API and synthetic retrieval evaluation. Migration from older or third-party databases and additional backend connectors are not shipped. Issues #3 and #6 retain broader migration, availability and evaluation criteria. The original work packages remain open where broader acceptance has not been fulfilled. This candidate does not silently replace those requirements.
 
+## Portable integration refinement (proposed candidate change)
+
+Atomic explicit portable restore of the package's own exported records. Preserves namespace, ID and TTL; replay, conflict, expiry and capacity tests. No third-party memory database migration, external backend, automatic ingestion or authentication. Independent qualification and broader work package acceptance remain open.
+
 ## Programme and work packages
 
 The programme is tracked in [issue #1](https://github.com/zebadee2kk/agent-memory-framework/issues/1). Work package IDs are stable; the version prefixes identify delivery stages. All packages begin open; completion requires the acceptance criteria in the issue.
