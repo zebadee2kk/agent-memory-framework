@@ -6,4 +6,4 @@ See ROADMAP.md, docs/VALIDATION.md, docs/RELEASE-PROCESS.md and issue #1.
 
 ## Portable integration refinement (review pending)
 
-Local Linux/Python 3.12 installed-wheel verification: 26/26 unit tests passed and CLI demo passed; pip check passed, no runtime dependencies added. Existing public RC CI evidence above is for the previous baseline. New cross-platform CI and independent review remain required. No live external integration, stable release, real operator data or private infrastructure tested.
+Local Linux/Python 3.12 installed-wheel verification: all unit tests passed and CLI demo passed; pip check passed, no runtime dependencies added. Existing public RC CI evidence above is for the previous baseline. New cross-platform CI and independent review remain required. No live external integration, stable release, real operator data or private infrastructure tested.
