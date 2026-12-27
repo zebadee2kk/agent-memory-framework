@@ -8,6 +8,8 @@ Local persistent, explicitly scoped agent memory and lexical retrieval.
 
 The [public RC CI](https://github.com/zebadee2kk/agent-memory-framework/actions/runs/50516464233) passed Ubuntu Python 3.11/3.12/3.13, macOS Python 3.12 and Windows Python 3.12. Other runtime/OS combinations are not qualified.
 
+Optional: explicitly import one approved block from your own Letta instance. See the [adapter guide](docs/LETTA-BLOCK.md).
+
 ## Quickstart
 Use Python 3.11+; tested locally on Python 3.12 and 3.13 Linux. No embedding API, database server, credentials or paid service is needed.
 ```bash
