@@ -16,7 +16,7 @@ Hosted multi-tenancy, autonomous self-modification, private conversation imports
 
 ## Release candidate scope and remaining acceptance
 
-SQLite schema v1 creation and exact schema refusal, case-sensitive namespaces, local API and synthetic retrieval evaluation. Migration from older or third-party databases and additional backend connectors are not shipped. Issues #3 and #6 retain broader migration, availability and evaluation criteria. The original work packages remain open where broader acceptance has not been fulfilled. This candidate does not silently replace those requirements.
+SQLite schema v1 creation and exact schema refusal, case-sensitive namespaces, local API and synthetic retrieval evaluation. Migration from older or third-party databases and additional backend connectors are not shipped. The backend contract, failure behaviour and evaluation results are in [storage backends](docs/BACKENDS.md). Issue #3 retains the broader migration criteria. The original work packages remain open where broader acceptance has not been fulfilled. This candidate does not silently replace those requirements.
 
 ## Portable integration refinement (proposed candidate change)
 
