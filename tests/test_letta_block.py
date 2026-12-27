@@ -75,6 +75,17 @@ class LettaBlockTest(unittest.TestCase):
             import_block(base_url="http://example.invalid", **{**self.selection, "allow_remote": True})
         self.assertFalse(self.db.exists())
 
+    def test_wrong_arguments_are_not_repeated(self):
+        for arguments in (["--key", "synthetic-secret"], ["synthetic-secret"],
+                          ["--ttl-seconds", "synthetic-secret"]):
+            out, err = io.StringIO(), io.StringIO()
+            with self.subTest(arguments), redirect_stdout(out), redirect_stderr(err):
+                with self.assertRaises(SystemExit) as stopped:
+                    main(["--base-url", "http://127.0.0.1:1", "--agent-id", AGENT, "--label", "preferences",
+                          "--namespace", "test-scope", "--ttl-seconds", "600", "--db", str(self.db), *arguments])
+            self.assertEqual(stopped.exception.code, 2)
+            self.assertEqual(out.getvalue() + err.getvalue(), "Invalid command arguments; use --help.\n")
+
     def test_cli_output_does_not_disclose_block_or_identifiers(self):
         with server(BLOCK) as (url, calls), patch.dict(os.environ, {"AI_MEMORY_LETTA_KEY": "synthetic-test-key"}):
             out, err = io.StringIO(), io.StringIO()

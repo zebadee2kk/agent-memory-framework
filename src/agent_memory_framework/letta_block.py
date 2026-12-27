@@ -1,7 +1,6 @@
 """Import one explicitly approved Letta memory block into a local namespace."""
 from __future__ import annotations
 
-import argparse
 import json
 import os
 import re
@@ -9,6 +8,7 @@ import sqlite3
 import sys
 
 from ._adapter_http import get_json, origin
+from .cli import _SafeParser
 from .store import SQLiteMemory, _scope, _bounded
 
 KEY_ENV = "AI_MEMORY_LETTA_KEY"
@@ -58,7 +58,7 @@ def import_block(*, base_url, agent_id, label, namespace, ttl_seconds, db_path, 
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = _SafeParser(description=__doc__)
     parser.add_argument("--base-url", required=True)
     parser.add_argument("--agent-id", required=True)
     parser.add_argument("--label", required=True)
